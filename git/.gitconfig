@@ -6,6 +6,7 @@
 [core]
 	pager = delta
 	editor = nvim
+	excludesFile = ~/.gitignore
 [interactive]
 	diffFilter = delta --color-only
 [delta]
@@ -34,6 +35,7 @@
 	push-stack = "!f() { if [ -n \"$1\" ] && [ \"${1#-}\" = \"$1\" ]; then BRANCH=\"$1\"; shift; else BRANCH=\"HEAD\"; fi; git stack $BRANCH | xargs -I {} git push --force-with-lease \"$@\" origin {}; };f "
 [pager]
 	log = true
+	branch = false
 [pull]
 	rebase = true
 [rebase]
@@ -47,3 +49,7 @@
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
+[fetch]
+	prune = true
+[push]
+	autoSetupRemote = true
