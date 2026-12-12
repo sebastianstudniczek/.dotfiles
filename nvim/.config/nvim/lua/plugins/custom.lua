@@ -21,15 +21,17 @@ return {
     },
   },
   {
-    "fei6409/log-highlight.nvim",
-    opts = {},
   },
   {
     "stevearc/quicker.nvim",
     ft = "qf",
     ---@module "quicker"
     ---@type quicker.SetupOptions
-    opts = {},
+    opts = {
+      edit = {
+        enabled = false,
+      },
+    },
   },
   {
     "rmagatti/goto-preview",

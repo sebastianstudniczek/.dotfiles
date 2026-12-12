@@ -10,11 +10,14 @@ return {
       local cfg = {
         lsp = {
           enabled = true,
+          preload_roslyn = true,
+          bulk_filewatcher_registrations = false,
           easy_dotnet_extension_enabled = true,
           enhanced_rename = true,
           create_type_from_usage = true,
-          restart_roslyn_on_branch_change = true,
-          bulk_filewatcher_registrations = false,
+          -- problematic with stacked branches and rebases
+          restart_roslyn_on_branch_change = false,
+          daemon_mode = true,
           razor = {
             enabled = false,
           },
@@ -23,6 +26,7 @@ return {
         --while using it as picker to choose dll to debug
         picker = "snacks",
         auto_bootstrap_namespace = {
+          enabled = false,
           type = "file_scoped",
         },
         test_runner = {

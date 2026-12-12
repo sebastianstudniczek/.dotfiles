@@ -31,14 +31,14 @@ return {
       function()
         require("sidekick.cli").toggle({ name = "opencode", focus = true })
       end,
-      desc = "Sidekick OpenCode",
+      desc = "OpenCode",
     },
     {
       "<leader>ac",
       function()
         require("sidekick.cli").toggle({ name = "claude", focus = true })
       end,
-      desc = "Sidekick Claude Code",
+      desc = "Claude code",
     },
   },
 }

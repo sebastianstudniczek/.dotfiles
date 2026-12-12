@@ -55,5 +55,7 @@ return {
     { "<leader>Gc", ":GHLitePRUpdateComment<cr>", silent = true, desc = "PR Update comment" },
     { "<leader>Gd", ":GHLitePRDeleteComment<cr>", silent = true, desc = "PR Delete comment" },
     { "<leader>Gg", ":GHLitePROpenComment<cr>", silent = true, desc = "PR Open comment" },
+    { "<leader>Gw", ":GHLitePRToggleFileViewed<cr>", silent = true, desc = "PR Toggle file viewed" },
+    { "<leader>Gx", ":GHLitePRExportComments<cr>", silent = true, desc = "PR Export comments" },
   },
 }
