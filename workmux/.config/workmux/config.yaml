@@ -1,0 +1,13 @@
+worktree_dir: "./"
+worktree_naming: basename
+merge_strategy: rebase
+nerdfont: true
+agent: claude
+mode: session
+
+windows:
+  - panes:
+      - command: <agent>
+        focus: true
+  - panes:
+      - command: nvim
