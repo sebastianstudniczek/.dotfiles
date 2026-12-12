@@ -71,7 +71,6 @@ theme:
   ui:
     sectionsShowCount: true
     table:
-      showSeparator: true
       compact: false
   colors:
     text:
@@ -89,7 +88,7 @@ theme:
       secondary: "#39386B"
       faint: "#2B2B40"
 pager:
-  diff: diffnav
+  diff: "diffnav"
 confirmQuit: false
 showAuthorIcons: true
 smartFilteringAtLaunch: true
