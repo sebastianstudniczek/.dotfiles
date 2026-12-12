@@ -33,6 +33,9 @@ config.window_frame = {
 	active_titlebar_bg = "rgba(0, 0, 0, 0)",
 }
 
+-- 2. Prevent default mouse hover capture from interfering with interactive menus
+config.disable_default_mouse_bindings = false
+
 -- FG color to match rose pine theme
 config.colors = {
 	background = "#191A1C",
