@@ -12,12 +12,7 @@ plugins=(
   docker
 )
 
-export PATH=$PATH:~/.local/bin:~/go/bin:~/.dotnet/tools:/snap/bin:/home/linuxbrew/.linuxbrew/bin/nvim:~/.local/share/JetBrains/Toolbox/scripts:"/mnt/c/Program Files/Neovide/":~/scripts
-export BROWSER="/mnt/c/Program\\ Files\\ (x86)/Microsoft/Edge/Application/msedge.exe"
-export MESA_D3D12_DEFAULT_ADAPTER_NAME="NVIDIA"
 export TESTINGPLATFORM_TELEMETRY_OPTOUT=1
-
-alias nvide="neovide.exe"
 
 fpath+=${ZSH_CUSTOM:-${ZSH:-~/.oh-my-zsh}/custom}/plugins/zsh-completions/src
 autoload -U compinit && compinit
@@ -77,15 +72,15 @@ fuzzy_git_branches() {
 }
 
 alias zshconfig="nvim ~/.zshrc"
-alias bat=batcat
 alias ls="eza --icons"
 alias d=dotnet
 alias lg=lazygit
 alias fgc=fuzzy_commits
 alias fgb=fuzzy_git_branches
+alias wm=workmux
 
 # Windows aliases
-alias e="/mnt/c/Windows/explorer.exe"
+alias e=explorer
 
 export FZF_CTRL_R_OPTS="--reverse --preview 'echo {}' --preview-window down:3:hidden:wrap --bind 'ctrl-/:toggle-preview'"
 

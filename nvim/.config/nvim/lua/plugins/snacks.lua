@@ -39,9 +39,14 @@ end
 
 return {
   {
-    "folke/snacks.nvim",
+    "sebastianstudniczek/snacks.nvim",
+    branch = "fix/picker_references_loading_virtual_doc",
     ---@type snacks.Config
     opts = {
+      image = {
+        -- TODO: Causing issues with fast invoking picker
+        enabled = false,
+      },
       dashboard = {
         sections = {
           { section = "header" },
