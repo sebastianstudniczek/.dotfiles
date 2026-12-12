@@ -57,6 +57,7 @@
   "quicker.nvim": { "branch": "master", "commit": "1f2d24cba52d2cd6ab48a99a8a62df7e67a9cb69" },
   "refactoring.nvim": { "branch": "master", "commit": "179db16c5e8a7fff09065cf5780ba68798125fea" },
   "render-markdown.nvim": { "branch": "main", "commit": "d0eec75532054052517b493f70d9e804fb40a35c" },
+  "sidekick-rex.nvim": { "branch": "main", "commit": "32d7e61228e433f737fd6f374e5feac391a738d1" },
   "rose-pine": { "branch": "main", "commit": "ff483051a47e27d84bdef47703538df1ed9f4a47" },
   "sidekick.nvim": { "branch": "main", "commit": "eceeccc458b7ffc5fb90da431cfd8d7fa49e56e1" },
   "snacks.nvim": { "branch": "main", "commit": "c3c86b1f7bd0b5da81f04d6a36b137ae50f2f44e" },

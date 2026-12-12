@@ -1,18 +1,27 @@
 return {
   "folke/sidekick.nvim",
-  cli = {
-    mux = {
-      backend = "tmux",
-      enabled = true,
-    },
+  dependencies = {
+    "willian/sidekick-rex.nvim",
   },
+  config = function(_, opts)
+    require("sidekick-rex").setup()
+    require("sidekick").setup(opts)
+  end,
   opts = {
+    cli = {
+      mux = {
+        enabled = true,
+        backend = vim.env.REX_BLOCK and not vim.env.TMUX and "rex" or "tmux",
+        create = "window",
+        split = { size = 0.4 },
+      },
+    },
     nes = {
-      enabled = false
+      enabled = false,
     },
     copilot = {
       status = {
-        enabled = false
+        enabled = false,
       },
     },
   },
@@ -25,7 +34,7 @@ return {
       desc = "Sidekick OpenCode",
     },
     {
-      "<leader>ao",
+      "<leader>ac",
       function()
         require("sidekick.cli").toggle({ name = "claude", focus = true })
       end,
