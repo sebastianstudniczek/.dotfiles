@@ -72,7 +72,7 @@ window_effects:
     corner_style:
       enabled: false
       # Allowed values: 'square', 'rounded', 'small_rounded'.
-      style: 'square'
+      style: 'rounded'
 
   # Visual effects to apply to non-focused windows.
   other_windows:
@@ -83,7 +83,7 @@ window_effects:
       enabled: false
     corner_style:
       enabled: false
-      style: 'square'
+      style: 'rounded'
 
 window_behavior:
   # New windows are created in this state whenever possible.
@@ -150,6 +150,9 @@ window_rules:
       - window_process: { equals: 'msrdc' }
       - window_process: { equals: 'SystemSettingsAdvanced' }
 
+      - window_process: { equals: 'jetbrains_client64' }
+        window_class: { regex: 'SunAwtDialog'}
+
       - window_process: { equals: 'rider64'}
         window_class: { regex: 'SunAwtDialog'}
 
@@ -160,10 +163,6 @@ window_rules:
         window_class: { equals: 'bosa_sdm_XL9'}
 
       - window_process: { equals: 'Taskmgr'}
-
-  - commands: ['move --workspace 1']
-    match: 
-      - window_process: { regex: 'msedge|chrome' }
 
   - commands: ['move --workspace 2']
     match:
