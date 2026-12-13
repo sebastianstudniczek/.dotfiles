@@ -10,7 +10,7 @@ config = {
 	adjust_window_size_when_changing_font_size = false,
 	window_close_confirmation = "NeverPrompt",
 	window_decorations = "RESIZE",
-	font_size = 10,
+	font_size = 11,
 	color_scheme = "Tokyo Night",
 	font = wezterm.font("Iosevka Nerd Font"),
 	hide_tab_bar_if_only_one_tab = false,
@@ -61,8 +61,67 @@ wezterm.on("update-right-status", function(window, pane)
 end)
 
 local sessionizer = wezterm.plugin.require("https://github.com/mikkasendke/sessionizer.wezterm")
-local sessionizer_zoxide = wezterm.plugin.require("https://github.com/mikkasendke/sessionizer-zoxide")
 local history = wezterm.plugin.require("https://github.com/mikkasendke/sessionizer-history")
+
+local function filter(tbl, callback)
+	local filt_table = {}
+
+	for i, v in ipairs(tbl) do
+		if callback(v, i) then
+			table.insert(filt_table, v)
+		end
+	end
+	return filt_table
+end
+
+local function kill_workspace(workspace)
+	local success, stdout = wezterm.run_child_process({ "wezterm", "cli", "list", "--format=json" })
+
+	if success then
+		local json = wezterm.json_parse(stdout)
+		if not json then
+			return
+		end
+
+		local workspace_panes = filter(json, function(p)
+			return p.workspace == workspace
+		end)
+
+		for _, p in ipairs(workspace_panes) do
+			wezterm.run_child_process({
+				"wezterm",
+				"cli",
+				"kill-pane",
+				"--pane-id=" .. p.pane_id,
+			})
+		end
+	end
+end
+
+local zoxide = function(opts)
+	return function()
+		local res = {}
+		local cmd = { "zoxide", "query", "-l" }
+		if wezterm.running_under_wsl() then
+			table.insert(cmd, 0, "wsl")
+		end
+
+		local success, stdout, stderr = wezterm.run_child_process({
+			"wsl",
+			"zoxide",
+			"query",
+			"-l",
+		})
+
+		assert(success, stderr)
+
+		for line in stdout:gmatch("[^\n]+") do
+			table.insert(res, { label = line, id = line })
+		end
+
+		return res
+	end
+end
 
 local PredefinedEntries = function()
 	return function()
@@ -92,7 +151,7 @@ local sessionizer_schema = {
 		end),
 	},
 	{
-		sessionizer_zoxide.Zoxide({}),
+		zoxide({}),
 		processing = sessionizer.for_each_entry(function(entry)
 			entry.label = "📁 " .. entry.label
 		end),
@@ -109,6 +168,14 @@ table.insert(keys, { key = "k", mods = "LEADER", action = sessionizer.show(sessi
 table.insert(keys, { key = "c", mods = "LEADER", action = act.SpawnTab("CurrentPaneDomain") })
 table.insert(keys, { key = "x", mods = "LEADER", action = act.CloseCurrentTab({ confirm = false }) })
 table.insert(keys, { key = "L", mods = "LEADER", action = history.switch_to_most_recent_workspace })
+table.insert(keys, {
+	key = "X",
+	mods = "LEADER",
+	action = wezterm.action_callback(function(window)
+		local w = window:active_workspace()
+		kill_workspace(w)
+	end),
+})
 
 for i = 1, 9 do
 	table.insert(keys, {
