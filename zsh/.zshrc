@@ -12,6 +12,8 @@ plugins=(
   docker
 )
 
+export PATH=$PATH:~/.local/bin:~/go/bin:~/.dotnet/tools:/snap/bin:/home/linuxbrew/.linuxbrew/bin/nvim:~/scripts:~/.dotnetup
+export BROWSER="$HOME/scripts/wsl-browser"
 export TESTINGPLATFORM_TELEMETRY_OPTOUT=1
 
 fpath+=${ZSH_CUSTOM:-${ZSH:-~/.oh-my-zsh}/custom}/plugins/zsh-completions/src
@@ -80,7 +82,7 @@ alias fgb=fuzzy_git_branches
 alias wm=workmux
 
 # Windows aliases
-alias e=explorer
+alias e='/mnt/c/WINDOWS/explorer.exe'
 
 export FZF_CTRL_R_OPTS="--reverse --preview 'echo {}' --preview-window down:3:hidden:wrap --bind 'ctrl-/:toggle-preview'"
 
