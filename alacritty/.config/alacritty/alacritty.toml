@@ -9,14 +9,18 @@ padding = { x = 10, y = 10 }
 blur = true
 
 [font]
-size = 10
-normal = { family = "JetBrainsMono Nerd Font", style = "Medium" }
+size = 11
+normal = { family = "Iosevka Nerd Font", style = "Medium" }
 
 [terminal]
 shell = { program = "ubuntu.exe" }
 
 [colors.primary]
 background = "#191a1c"
+
+[colors.cursor]
+text = "#1e1e2e"
+cursor = "#a6adc8"
 
 # \u001b - This is the ESC character (ASCII 27), written in Unicode escape notation. It starts most terminal escape sequences.
 # [ - This is the CSI (Control Sequence Introducer) that begins a control sequence.
