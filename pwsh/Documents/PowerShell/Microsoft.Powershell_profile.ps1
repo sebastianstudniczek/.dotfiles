@@ -2,6 +2,7 @@ using namespace System.Management.Automation.Language
 
 Import-Module PSFzf
 Invoke-Expression (& { (zoxide init powershell | Out-String) })
+oh-my-posh init pwsh --config "$HOME\.config\oh-my-posh\montys_custom.omp.json" | Invoke-Expression
 
 # Import local config
 $localConfigPath = "$HOME\Documents\PowerShell\Microsoft.PowerShell_profile.local.ps1"
@@ -108,7 +109,7 @@ Function Open-Solution
 	if ($solutionFile)
 	{
 		# Script from Jetbrains Toolbox
-		Rider1 $solutionFile.FullName
+		Rider $solutionFile.FullName
 	} else
 	{
 		Write-Warning "No solution file (.sln[x]) found in current directory"
