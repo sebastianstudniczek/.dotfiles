@@ -1,6 +1,9 @@
 (defcfg 
   process-unmapped-keys yes
   windows-altgr cancel-lctl-press
+  ;; 0.13-prerelease-1 workaround to mitigate https://github.com/jtroo/kanata/issues/2115
+  ;; verify once 0.13 is released
+  windows-sync-keystates none
 )
 
 (defsrc
