@@ -106,9 +106,9 @@ export PATH="$HOME/.aspire/bin:$PATH"
 if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
 
-if [ -z "$TMUX" ]; then
-  tmux attach || sesh connect Dotfiles
-fi
+# if [ -z "$TMUX" ]; then
+#   tmux attach || sesh connect Dotfiles
+# fi
 
 source ~/fzf-git.sh
 source <(fzf --zsh)
