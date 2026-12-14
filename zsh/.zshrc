@@ -15,6 +15,7 @@ plugins=(
 export PATH=$PATH:~/.local/bin:~/go/bin:~/.dotnet/tools:/snap/bin:/home/linuxbrew/.linuxbrew/bin/nvim:~/scripts:~/.dotnetup
 export BROWSER="$HOME/scripts/wsl-browser"
 export TESTINGPLATFORM_TELEMETRY_OPTOUT=1
+export DOTNET_ROOT="$HOME/.local/share/dotnetup/dotnet"
 
 fpath+=${ZSH_CUSTOM:-${ZSH:-~/.oh-my-zsh}/custom}/plugins/zsh-completions/src
 autoload -U compinit && compinit
