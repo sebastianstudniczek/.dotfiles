@@ -12,7 +12,7 @@ plugins=(
   docker
 )
 
-export PATH=$PATH:~/.local/bin:~/go/bin:~/.dotnet/tools:/snap/bin:/home/linuxbrew/.linuxbrew/bin/nvim:~/scripts:~/.dotnetup
+export PATH=$PATH:~/.local/bin:~/go/bin:~/.dotnet/tools:/snap/bin:/home/linuxbrew/.linuxbrew/bin/nvim:~/scripts:~/.dotnetup:~/.aspire/bin
 export BROWSER="$HOME/scripts/wsl-browser"
 export TESTINGPLATFORM_TELEMETRY_OPTOUT=1
 export DOTNET_ROOT="$HOME/.local/share/dotnetup/dotnet"
@@ -100,15 +100,8 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"                   # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion" # This loads nvm bash_completion
 
-# Added by get-aspire-cli.sh
-export PATH="$HOME/.aspire/bin:$PATH"
-
 if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
-
-# if [ -z "$TMUX" ]; then
-#   tmux attach || sesh connect Dotfiles
-# fi
 
 source ~/fzf-git.sh
 source <(fzf --zsh)
