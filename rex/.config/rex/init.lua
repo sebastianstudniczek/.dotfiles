@@ -1,6 +1,7 @@
 local leader = "ctrl+a>"
 local terminal = "com.superlogical.terminal"
 local sesh = "sesh"
+local data = os.getenv("XDG_DATA_HOME") or (os.getenv("HOME") .. "/.local/share")
 
 --------------------------------------------------------------------------------
 -- Key bindings
@@ -33,6 +34,17 @@ rex.bind("ctrl+l", "pane.focus.right")
 -- Misc
 rex.bind("ctrl+[", "pane.send_key", { key = "escape" })
 rex.bind(leader .. "shift+r", "client.config.reload")
+
+-- Setup rex-navigator
+-- TODO: Verify plugin manager usage
+local plugin = data .. "/nvim/lazy/rex-navigator.nvim"
+
+local ok, err = pcall(function()
+	dofile(plugin .. "/rex/navigator.lua").setup()
+end)
+if not ok then
+	rex.log("warn", "rex-navigator not loaded: " .. tostring(err))
+end
 
 --------------------------------------------------------------------------------
 -- Helpers
