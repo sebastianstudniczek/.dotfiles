@@ -1,14 +1,13 @@
 local leader = "ctrl+a>"
 local terminal = "com.superlogical.terminal"
 local sesh = "sesh"
-local data = os.getenv("XDG_DATA_HOME") or (os.getenv("HOME") .. "/.local/share")
 
 --------------------------------------------------------------------------------
 -- Key bindings
 --------------------------------------------------------------------------------
 
 -- Free these keys from Rex's defaults
-for _, key in ipairs({ "ctrl+n", "ctrl+d", "ctrl+/", "ctrl+p", "ctrl+k" }) do
+for _, key in ipairs({ "alt+k" }) do
 	rex.unbind(key)
 end
 
@@ -25,19 +24,22 @@ rex.bind(leader .. "shift+\\", "pane.split", { direction = "right" })
 rex.bind(leader .. "p", "pane.new_floating")
 rex.bind(leader .. "[", "pane.copy_mode.enter")
 
--- Pane focus, vim-style and without the leader
-rex.bind("ctrl+h", "pane.focus.left")
-rex.bind("ctrl+j", "pane.focus.down")
-rex.bind("ctrl+k", "pane.focus.up")
-rex.bind("ctrl+l", "pane.focus.right")
-
 -- Misc
 rex.bind("ctrl+[", "pane.send_key", { key = "escape" })
 rex.bind(leader .. "shift+r", "client.config.reload")
 
 -- Setup rex-navigator
 -- TODO: Verify plugin manager usage
-local plugin = data .. "/nvim/lazy/rex-navigator.nvim"
+local nvim_data = nil
+
+local is_windows = os.getenv("OS") == "Windows_NT"
+if is_windows then
+	nvim_data = os.getenv("LOCALAPPDATA") .. "/nvim-data"
+else
+	nvim_data = (os.getenv("XDG_DATA_HOME") or (os.getenv("HOME") .. "/.local/share")) .. "/nvim"
+end
+
+local plugin = nvim_data .. "/lazy/rex-navigator.nvim"
 
 local ok, err = pcall(function()
 	dofile(plugin .. "/rex/navigator.lua").setup()
