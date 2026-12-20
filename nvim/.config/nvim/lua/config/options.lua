@@ -6,6 +6,21 @@
 vim.g.ai_cmp = false
 vim.g.snacks_animate = true
 
+-- Rex doesn't answer OSC 52 read queries, so only copy over OSC 52; paste from Neovim's own register
+local function paste()
+  return { vim.fn.split(vim.fn.getreg(""), "\n"), vim.fn.getregtype("") }
+end
+vim.g.clipboard = {
+  name = "OSC 52",
+  copy = {
+    ["+"] = require("vim.ui.clipboard.osc52").copy("+"),
+    ["*"] = require("vim.ui.clipboard.osc52").copy("*"),
+  },
+  paste = { ["+"] = paste, ["*"] = paste },
+}
+-- LazyVim turns this off over SSH to avoid the OSC 52 read timeout; our paste never queries the terminal
+vim.opt.clipboard = "unnamedplus"
+
 vim.o.spell = true
 vim.o.spelllang = "en_us"
 
