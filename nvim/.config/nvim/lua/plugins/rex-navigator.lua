@@ -1,6 +1,7 @@
 return {
   {
-    "baggiponte/rex-navigator.nvim",
+    "sebastianstudniczek/rex-navigator.nvim",
+    branch = "feat/companion-passthrough",
     main = "rex-navigator",
     enabled = vim.env.REX_BLOCK ~= nil and vim.env.REX_BLOCK ~= "",
     lazy = false,

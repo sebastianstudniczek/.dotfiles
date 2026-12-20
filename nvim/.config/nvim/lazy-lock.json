@@ -52,7 +52,7 @@
   "plenary.nvim": { "branch": "master", "commit": "74b06c6c75e4eeb3108ec01852001636d85a932b" },
   "quicker.nvim": { "branch": "master", "commit": "1f2d24cba52d2cd6ab48a99a8a62df7e67a9cb69" },
   "render-markdown.nvim": { "branch": "main", "commit": "d0eec75532054052517b493f70d9e804fb40a35c" },
-  "rex-navigator.nvim": { "branch": "main", "commit": "f119e181a27030efda5a167e46fb58de4201ccbe" },
+  "rex-navigator.nvim": { "branch": "feat/companion-passthrough", "commit": "64bb37f821c6d72108d90aabadec4a64ad9093d4" },
   "sidekick-rex.nvim": { "branch": "main", "commit": "32d7e61228e433f737fd6f374e5feac391a738d1" },
   "sidekick.nvim": { "branch": "main", "commit": "e22f2d19e06440123ef03060952eae1b9a3e66d5" },
   "snacks.nvim": { "branch": "fix/picker_references_loading_virtual_doc", "commit": "3a9ab3d394334ea98ab9677a6be5145a08dba29f" },

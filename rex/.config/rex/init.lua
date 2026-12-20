@@ -42,7 +42,9 @@ end
 local plugin = nvim_data .. "/lazy/rex-navigator.nvim"
 
 local ok, err = pcall(function()
-	dofile(plugin .. "/rex/navigator.lua").setup()
+	dofile(plugin .. "/rex/navigator.lua").setup({
+		passthrough = { "fzf", "sesh" },
+	})
 end)
 if not ok then
 	rex.log("warn", "rex-navigator not loaded: " .. tostring(err))
