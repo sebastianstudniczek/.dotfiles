@@ -43,7 +43,7 @@ local plugin = nvim_data .. "/lazy/rex-navigator.nvim"
 
 local ok, err = pcall(function()
 	dofile(plugin .. "/rex/navigator.lua").setup({
-		passthrough = { "fzf", "sesh" },
+		passthrough = { "fzf", "sesh", "lazygit" },
 	})
 end)
 if not ok then
