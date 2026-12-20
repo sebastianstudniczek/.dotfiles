@@ -1,27 +1,9 @@
 return {
-  {
-    "rcarriga/nvim-dap-ui",
-    enabled = false,
-    opts = {
-      expand_lines = true,
-      controls = { enabled = false },
-      floating = { border = "rounded" },
-
-      layouts = {
-        {
-          elements = {
-            { id = "scopes", size = 0.5 },
-            { id = "repl", size = 0.5 },
-          },
-          size = 15,
-          position = "bottom",
-        },
-      },
-    },
-  },
+  -- LazyVim dap.core pulls this in; nvim-dap-view replaces it
+  { "rcarriga/nvim-dap-ui", enabled = false },
   {
     "igorlfs/nvim-dap-view",
-    lazy = false,
+    lazy = true, -- loaded as a dependency of nvim-dap
     version = "1.*",
     opts = {
       auto_toggle = true,

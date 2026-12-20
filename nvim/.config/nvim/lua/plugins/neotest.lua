@@ -46,7 +46,7 @@ return {
         end,
       },
       adapters = {
-        require("easy-dotnet.neotest"),
+        "easy-dotnet.neotest",
       },
       icons = {
         running_animated = { "⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏" },

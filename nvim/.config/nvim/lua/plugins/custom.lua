@@ -5,6 +5,14 @@ return {
     opts = {},
   },
   {
+    "folke/lazydev.nvim",
+    opts = {
+      library = {
+        { path = "easy-dotnet.nvim", words = { "easy%-dotnet" } },
+      },
+    },
+  },
+  {
     "nmac427/guess-indent.nvim",
     config = function()
       require("guess-indent").setup({})
@@ -19,8 +27,6 @@ return {
         },
       },
     },
-  },
-  {
   },
   {
     "stevearc/quicker.nvim",

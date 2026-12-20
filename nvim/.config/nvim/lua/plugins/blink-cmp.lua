@@ -1,4 +1,4 @@
-local kind = require("blink.cmp.types").CompletionItemKind
+local kind = vim.lsp.protocol.CompletionItemKind
 
 local order = {
   [kind.Field] = 1,
