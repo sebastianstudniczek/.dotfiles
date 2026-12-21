@@ -7,7 +7,6 @@ plugins=(
   git
   zsh-autosuggestions
   zsh-syntax-highlighting
-  zsh-vi-mode
   fzf-tab
   docker
 )
@@ -19,6 +18,7 @@ export DOTNET_ROOT="$HOME/.local/share/dotnetup/dotnet"
 
 fpath+=${ZSH_CUSTOM:-${ZSH:-~/.oh-my-zsh}/custom}/plugins/zsh-completions/src
 source $ZSH/oh-my-zsh.sh
+source $(brew --prefix)/opt/zsh-vi-mode/share/zsh-vi-mode/zsh-vi-mode.plugin.zsh
 
 # Import local config
 if [ -f ~/.zshrc.local ]; then

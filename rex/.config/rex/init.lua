@@ -11,6 +11,11 @@ for _, key in ipairs({ "alt+k" }) do
 	rex.unbind(key)
 end
 
+-- Noop bind to ignore F24 which is used as super key
+rex.bind("f24", function()
+	return true
+end)
+
 -- Tabs
 rex.bind(leader .. "c", "client.tab.new")
 rex.bind(leader .. "shift+x", "client.tab.close")
