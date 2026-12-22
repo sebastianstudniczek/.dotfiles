@@ -4,6 +4,7 @@ merge_strategy: rebase
 nerdfont: true
 agent: claude
 mode: session
+window_prefix: "{project} \ue725 "
 
 windows:
   - panes:
