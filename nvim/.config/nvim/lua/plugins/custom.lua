@@ -6,8 +6,12 @@ return {
   },
   {
     "folke/lazydev.nvim",
+    dependencies = {
+      "jocades/rex-types",
+    },
     opts = {
       library = {
+        { path = "rex-types/types", words = { "rex" } },
         { path = "easy-dotnet.nvim", words = { "easy%-dotnet" } },
       },
     },
